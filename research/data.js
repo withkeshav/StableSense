@@ -18,9 +18,11 @@
 // `verifiedClaims` export and the methodology note in the footer.
 
 export const AS_OF = '2026-09-26';          // legacy historical-case dataset review date
-export const RESEARCH_REVIEWED = "2026-11-18";
+export const RESEARCH_REVIEWED = "2026-11-29";
 export const MEASURE_AS_OF = {
-  "totalMarketCap": "2026-11-05, DefiLlama page observation; source universe differs from fiat-only series",
+  "totalMarketCap": "2026-11-29, 10:17 UTC retrieval. $282.68B summed over the 358 peggedUSD rows of DefiLlama's 470-row table, which includes non-USD and fund tokens, not only the five dashboard coins. CoinGecko's stablecoin category on the same day is $286.64B over 314 coins; after removing Sky's system-total row and non-USD pegs it is $282.24B, which is -0.16 percent and not the tolerance usually quoted.",
+  "usd1Print": "2026-11-28, venue print 0.9400 against USDT and 0.9389 against USDC on Binance; CoinDesk and Bloomberg both quoted 94 cents, so the index agreed with the venue and CoinMarketCap was the higher one",
+  "skyUsdsEvent": "2026-11-19 to 2026-11-21, supply event not a depeg: supply -39 percent to $3.21B, peg 0.9998 read at 2026-11-20 05:16 UTC",
   "totalMarketCapSeries": "2026-09-26",
   "treasuryHolderRanking": "TIC Jun 2026 (sovereign top 3) and TIC Jan 2023 (older anchors)",
   "tetherReserveExposure": "2026-09-30",
@@ -71,29 +73,31 @@ export const verifiedClaims = [
 
 // --- Section 1: taxonomy scale (mid-2026, ranges per research files) -----
 export const taxonomy = [
-  {"id": "fiat-usd", "label": "Fiat-USD", "scale": "~$303B", "asOf": "Sep 2026", "examples": "USDT, USDC", "mechanism": "Full reserve in cash + short-term US Treasuries; redemption at par for approved institutions (retail exits through exchanges, not the issuer); arbitrage enforces the peg. The dominant case the dashboard tracks. Supply contracted ~$15B in Aug 2026 on redemptions while prices held within ~0.1% of $1.", "why": "Issuer reserves connect stablecoin redemptions with banks and short-term securities. Gross issuer holdings do not establish net new Treasury demand."},
-  {"id": "fiat-non-usd", "label": "Fiat non-USD", "scale": "~$2B", "asOf": "Aug 2026", "examples": "EURC, JPYC, XSGD", "mechanism": "Mechanically similar to USDT/USDC but referenced to EUR, JPY, GBP or SGD. MiCA daily caps apply to non-euro-currency EMTs, not euro-pegged tokens.", "why": "Infrastructure for a 24/7 on-chain FX market; different reference currencies create different regulatory and liquidity questions."},
-  {"id": "commodity", "label": "Commodity-backed", "scale": "~$4.6-6B", "asOf": "early-mid 2026", "examples": "PAXG, XAUT, KAG", "mechanism": "Token = allocated physical gold in vaults (London, Switzerland). Price tracks gold spot, not $1. No peg-break risk in the dollar sense; takes on gold volatility and redemption friction.", "why": "Digitizes the oldest safe-haven asset; ~96% of the category is gold. Silver and oil remain economically marginal."},
-  {"id": "crypto-synth", "label": "Crypto-collateralized / synthetic", "scale": "~$13B", "asOf": "Aug 2026", "examples": "USDS/DAI, USDe, LUSD", "mechanism": "Sky supports DAI and USDS through a mix of collateral and USDC conversion facilities. Ethena describes a dynamic USDe portfolio including basis trades, lending, tokenized assets and stablecoin rewards. These are issuer design descriptions retrieved 2026-11-05, not current allocation measurements.", "why": "Crypto collateral does not remove banks, stablecoins or counterparties from the dependency chain. Risks include contracts, liquidations, funding rates, custody and redemption access. Sources: Sky LitePSM documentation and Ethena documentation."},
-  {"id": "algorithmic", "label": "Algorithmic", "scale": "near zero as a pure category", "asOf": "May 2026", "examples": "UST (dead), Frax v2 (re-collateralized)", "mechanism": "No direct backing; a sister token absorbs sell pressure via mint/burn. UST May 2022 is the case study: the death spiral erased ~$60B combined in roughly a week.", "why": "Banned or excluded from regulated payment-stablecoin status everywhere (MiCA, GENIUS, HK, UAE). A cautionary tale, not a live design."},
+  {"id": "fiat-usd", "label": "Fiat-USD", "scale": "$260.4B", "asOf": "2026-11-29, fiat-backed", "examples": "USDT, USDC", "mechanism": "Full reserve in cash + short-term US Treasuries; redemption at par for approved institutions (retail exits through exchanges, not the issuer); arbitrage enforces the peg. The dominant case the dashboard tracks. Supply contracted ~$15B in Aug 2026 on redemptions while prices held within ~0.1% of $1.", "why": "Issuer reserves connect stablecoin redemptions with banks and short-term securities. Gross issuer holdings do not establish net new Treasury demand."},
+  {"id": "fiat-non-usd", "label": "Fiat non-USD", "scale": "~$0.7-1.7B", "asOf": "2026-11-29, range reflects different definitions", "examples": "EURC, JPYC, XSGD", "mechanism": "Mechanically similar to USDT/USDC but referenced to EUR, JPY, GBP or SGD. MiCA daily caps apply to non-euro-currency EMTs, not euro-pegged tokens.", "why": "Infrastructure for a 24/7 on-chain FX market; different reference currencies create different regulatory and liquidity questions."},
+  {"id": "commodity", "label": "Commodity-backed", "scale": "~$4.6B", "asOf": "2026-11-29, PAXG plus XAUT", "examples": "PAXG, XAUT, KAG", "mechanism": "Token = allocated physical gold in vaults (London, Switzerland). Price tracks gold spot, not $1. No peg-break risk in the dollar sense; takes on gold volatility and redemption friction.", "why": "Digitizes the oldest safe-haven asset; ~96% of the category is gold. Silver and oil remain economically marginal."},
+  {"id": "crypto-synth", "label": "Crypto-collateralized / synthetic", "scale": "$21.7B", "asOf": "2026-11-29, crypto-backed peggedUSD rows", "examples": "USDS/DAI, USDe, LUSD", "mechanism": "Sky supports DAI and USDS through a mix of collateral and USDC conversion facilities. Ethena describes a dynamic USDe portfolio including basis trades, lending, tokenized assets and stablecoin rewards. These are issuer design descriptions retrieved 2026-11-05, not current allocation measurements.", "why": "Crypto collateral does not remove banks, stablecoins or counterparties from the dependency chain. Risks include contracts, liquidations, funding rates, custody and redemption access. Sources: Sky LitePSM documentation and Ethena documentation."},
+  {"id": "algorithmic", "label": "Algorithmic", "scale": "$0.568B", "asOf": "2026-11-29, algorithmic peggedUSD rows; near zero as a share", "examples": "UST (dead), Frax v2 (re-collateralized)", "mechanism": "No direct backing; a sister token absorbs sell pressure via mint/burn. UST May 2022 is the case study: the death spiral erased ~$60B combined in roughly a week.", "why": "Banned or excluded from regulated payment-stablecoin status everywhere (MiCA, GENIUS, HK, UAE). A cautionary tale, not a live design."},
   {"id": "rwa", "label": "RWA / tokenized funds", "scale": "~$33.5B reported, excluding stablecoins", "asOf": "early July 2026, CryptoRank citing RWA.xyz; secondary report, not current primary fund AUM", "examples": "BUIDL, BENJI, OUSG", "mechanism": "Tokenized fund shares holding Treasuries or private credit are interests in a fund, not direct title to every security. Access, transfer restrictions and redemption timing are product-specific, not a universal T+1 rule. Payment tokens and fund shares may interact or substitute in some uses.", "why": "Legal wrappers, yield and access rules matter as well as the underlying asset. Low weekly public transfers do not prove economically idle capital; reported value, represented value and fund AUM are different measures."}
 ];
 
 // token comparison table rows
 export const tokens = [
-  { token: 'USDT', category: 'fiat-usd', peg: 'USD', issuer: 'Tether', mcap: '~$183B', chain: 'Multi-chain', asOf: 'Sep 2026' },
-  { token: 'USDC', category: 'fiat-usd', peg: 'USD', issuer: 'Circle', mcap: '~$74B', chain: 'Multi-chain', asOf: 'Sep 2026' },
-  { token: 'DAI/USDS', category: 'crypto-synth', peg: 'USD (on-chain)', issuer: 'Sky (ex-MakerDAO)', mcap: '~$10.6B', chain: 'Ethereum, Arbitrum, Solana', asOf: 'Aug 2026' },
-  { token: 'USDe', category: 'crypto-synth', peg: 'USD (synthetic)', issuer: 'Ethena', mcap: '~$2.3-6B', chain: 'Ethereum, Solana, Base', asOf: 'Aug 2026 (volatile)' },
-  { token: 'USD1', category: 'fiat-usd', peg: 'USD', issuer: 'World Liberty Financial', mcap: '~$4.2B', chain: 'BNB Chain, Ethereum', asOf: 'Sep 2026 (5th-largest)' },
+  { token: 'USDT', category: 'fiat-usd', peg: 'USD', issuer: 'Tether', mcap: '$173.5B', chain: 'Multi-chain', asOf: '2026-11-29 (issuer 2026-09-30)' },
+  { token: 'USDC', category: 'fiat-usd', peg: 'USD', issuer: 'Circle', mcap: '$69.5B', chain: 'Multi-chain', asOf: '2026-11-29 (issuer 2026-10-30)' },
+  { token: 'DAI', category: 'crypto-synth', peg: 'USD (on-chain)', issuer: 'Sky (ex-MakerDAO)', mcap: '$3.66-4.33B', chain: 'Ethereum, Arbitrum, Solana', asOf: '2026-11-29 (range)' },
+  { token: 'USDS', category: 'crypto-synth', peg: 'USD (on-chain)', issuer: 'Sky (ex-MakerDAO)', mcap: '$2.60-3.12B', chain: 'Ethereum, Base', asOf: '2026-11-29 (range)' },
+  { token: 'USDe', category: 'crypto-synth', peg: 'USD (synthetic)', issuer: 'Ethena', mcap: '$4.91B', chain: 'Ethereum, Solana, Base', asOf: '2026-11-29' },
+  { token: 'USD1', category: 'fiat-usd', peg: 'USD', issuer: 'World Liberty Financial', mcap: '$2.56B', chain: 'BNB Chain, Ethereum', asOf: '2026-11-29 (8th largest)' },
+  { token: 'PYUSD', category: 'fiat-usd', peg: 'USD', issuer: 'Paxos (for PayPal)', mcap: '$2.29B', chain: 'Ethereum, Solana', asOf: '2026-11-29 (9th largest)' },
   { token: 'USAT', category: 'fiat-usd', peg: 'USD', issuer: 'Tether (US entity)', mcap: 'early growth', chain: 'Ethereum (planned multi-chain)', asOf: 'Sep 2026 (launched pre-rules)' },
-  { token: 'PAXG', category: 'commodity', peg: 'Gold (1 oz)', issuer: 'Paxos', mcap: '~$1.9-2.55B', chain: 'Ethereum', asOf: 'early 2026' },
-  { token: 'XAUT', category: 'commodity', peg: 'Gold (1 oz)', issuer: 'Tether (TG Commodities)', mcap: '~$2.67-2.9B', chain: 'Ethereum, Tron', asOf: 'early 2026' },
-  { token: 'EURC', category: 'fiat-non-usd', peg: 'EUR', issuer: 'Circle', mcap: '~$456M', chain: 'Ethereum, Solana, Base', asOf: 'Aug 2026' },
-  { token: 'JPYC', category: 'fiat-non-usd', peg: 'JPY', issuer: 'JPYC Inc.', mcap: '~$55M', chain: 'Ethereum, Polygon', asOf: 'Aug 2026' },
+  { token: 'PAXG', category: 'commodity', peg: 'Gold (1 oz)', issuer: 'Paxos', mcap: '~$1.61B', chain: 'Ethereum, Solana, Base, Robinhood', asOf: '2026-11-29 (on-chain)' },
+  { token: 'XAUT', category: 'commodity', peg: 'Gold (1 oz)', issuer: 'Tether (TG Commodities)', mcap: '$3.02B', chain: 'Ethereum, Tron', asOf: '2026-11-29 (issuer API)' },
+  { token: 'EURC', category: 'fiat-non-usd', peg: 'EUR', issuer: 'Circle', mcap: 'EUR 460-502M, about $503-549M', chain: 'Ethereum, Solana, Base', asOf: '2026-11-29 (range)' },
+  { token: 'JPYC', category: 'fiat-non-usd', peg: 'JPY', issuer: 'JPYC Inc.', mcap: '~$18.6M', chain: 'Ethereum, Polygon', asOf: '2026-11-29 (CoinGecko only)' },
   { token: 'BUIDL', category: 'rwa', peg: '$1 (fund NAV)', issuer: 'BlackRock / Securitize', mcap: 'no verified current AUM (see dated reports)', chain: 'Ethereum, Solana, Polygon, Optimism, BNB Chain, Avalanche, Arbitrum, Aptos', asOf: 'eight-chain deployment reported May 2026; no current fund AUM verified' },
-  { token: 'BENJI', category: 'rwa', peg: '$1 (fund NAV)', issuer: 'Franklin Templeton', mcap: '~$368M-2.4B', chain: 'Stellar, Ethereum, Solana', asOf: 'mid-2026' },
-  { token: 'OUSG', category: 'rwa', peg: '$1 (fund NAV)', issuer: 'Ondo Finance', mcap: '~$319-334M', chain: 'Ethereum, Polygon, Solana, XRP Ledger', asOf: '2026-09-17 (Ondo product page)' },
+  { token: 'BENJI', category: 'rwa', peg: '$1 (fund NAV)', issuer: 'Franklin Templeton', mcap: '$833.55M', chain: 'Stellar, Ethereum, Solana', asOf: '2026-10-31 (fund NAV)' },
+  { token: 'OUSG', category: 'rwa', peg: '$1 (fund NAV)', issuer: 'Ondo Finance', mcap: '$315.87M', chain: 'Ethereum, Polygon, Solana, XRP Ledger', asOf: '2026-11-27' },
 ];
 
 // --- Section 2: scale and trajectory --------------------------------------
@@ -108,7 +112,7 @@ export const marketCapHistory = [
   { year: 2023, cap: 130 },
   { year: 2024, cap: 205 },
   { year: 2025, cap: 308 },
-  { year: 2026, cap: 303 }, // Sep 2026 snapshot (Stablecoin Beat/DefiLlama); contracted from ~$321B peak after the Aug 2 redemption wave
+  { year: 2026, cap: 282.7 }, // 2026-11-29 measured (DefiLlama peggedUSD rows); the Sep 2026 snapshot was 303, after the Aug 2 redemption wave
 ];
 
 export const scaleMarkers = [
@@ -117,20 +121,22 @@ export const scaleMarkers = [
   { year: 2025, month: 7, label: 'GENIUS Act enacted', desc: 'Enacted July 18, 2025. Later update: OCC announced its final rule October 21, 2026 and states January 18, 2027 effectiveness.' },
   { year: 2026, month: 8, label: 'Aug 2 contraction', desc: '~$15B redeemed within days; pegs held within ~0.1%' },
   { year: 2026, month: 9, label: 'Open USD live', desc: 'OUSD issued by Bridge Building Inc. on Base, Ethereum, Solana and Tempo, 2026-09-30; issuer-reported supply snapshot $468.4M on 2026-10-01' },
+  { year: 2026, month: 11, label: 'USD1 venue print', desc: '0.9400 against USDT on Binance on 2026-11-28, while CoinDesk and Bloomberg both quoted 94 cents; more than $110M redeemed through BitGo with Jump Crypto participating' },
+  { year: 2026, month: 11, label: 'Sky USDS supply event', desc: 'Gross swaps above $2B on 2026-11-19, USDS supply down 39 percent to $3.21B, peg 0.9998 on 2026-11-20. A redemption event, not a depeg' },
 ];
 
-// Total market cap, stated with the scope it actually measures. One dated
-// aggregator figure is evidenced for this record; a second independent
-// same-date, same-universe measurement is the falsifier and does not exist
-// here, so no cross-source range is asserted (UNRESOLVED).
+// Total market cap, stated with the scope it actually measures. Two same-day
+// independent aggregators were measured for this review; they count different
+// universes, so the reconciled figure is stated rather than a raw range. A
+// third source would still be a falsifier, not a confidence interval.
 export const marketCapMeasure = {
-  "headline": "$292.503B",
-  "measures": "Market capitalization of assets included by DefiLlama in its stablecoins table; includes non-USD tokens and fund tokens, not only the five dashboard coins",
-  "asOf": "2026-11-05",
+  "headline": "$282.7B",
+  "measures": "Market capitalization of the 358 USD-pegged rows in DefiLlama's stablecoins table, summed as peggedUSD, 10:17 UTC on 2026-11-29. Includes fund tokens and any USD-pegged asset the table lists, not only the five dashboard coins. Excludes non-USD pegs, which total about $1.71B across the same table.",
+  "asOf": "2026-11-29, 10:17 UTC retrieval",
   "changeYoy": "Not recomputed on a matched source universe",
   "dollarShare": "Not established for this snapshot",
   "distanceFromPeak": "Not recomputed on a matched source universe",
-  "crossSourceRange": "UNRESOLVED. No independent same-date, same-universe measurement was established. Different snapshots from the same aggregator are not independent sources.",
+  "crossSourceRange": "Measured this run. CoinGecko's stablecoin category, same day, is $286.64B over 314 coins. Removing Sky's system-total row (which CoinGecko counts once while DefiLlama counts USDS and DAI separately) and non-USD pegs leaves $282.24B, which is 0.16 percent below the DefiLlama sum. The two aggregators agree; the raw totals do not, because they count different universes.",
   "source": "DefiLlama stablecoins page, direct page observation",
   "url": "https://defillama.com/stablecoins"
 };
@@ -197,7 +203,7 @@ export const tBillMaturities = [
 // Separate statutory timing and other agency rules remain distinct.
 export const geniusStatus = {
   "enacted": "July 18, 2025",
-  "asOf": "2026-11-18 recheck; OCC announcement 2026-10-21",
+  "asOf": "2026-11-29 recheck; OCC announcement 2026-10-21",
   "commencementMechanics": "Section 20: general commencement is the earlier of 18 months after enactment (an outer limit of January 18, 2027) or 120 days after the primary federal payment stablecoin regulators issue any final implementing regulations. Section 3(b)(1) separately places its offer-and-sale prohibition three years after enactment.",
   "commencementStatus": "OCC Bulletin 2026-50 states the Act and its final rule are effective January 18, 2027. This supersedes the earlier unverified-final-rule status.",
   "totalRulemakings": null,
@@ -205,7 +211,7 @@ export const geniusStatus = {
   "nprmsIssued": null,
   "finalRules": null,
   "reserveClasses": "Eight eligible reserve classes under Sec. 4(a)(1)(A), not Treasury bills alone. See the reserve note below for the list.",
-  "note": "One OCC final rule is verified. A complete all-agency count was not established. BSA, AML and sanctions rules are separate. No current-effect claim is implied for November 18, 2026.",
+  "note": "One OCC final rule is verified and no stablecoin rule was published in the Federal Register between 2026-11-18 and 2026-11-29. Two GENIUS rulemakings sit pending at OIRA: FinCEN 1506-AB73, a final rule received 2026-11-18, and FDIC 3064-AG19, a proposed rule received 2026-11-20. OCC 1557-AF14 also remains pending. A complete all-agency count is still not established, BSA, AML and sanctions rules are separate. No current-effect claim is implied for 2026-11-29.",
   "source": "OCC Bulletin 2026-50, October 21, 2026; enacted statute for separate timing provisions",
   "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html"
 };
@@ -452,7 +458,7 @@ export const regulation = [
   {"jurisdiction": "European Union", "framework": "MiCA", "status": "Token rules live Jun 30, 2024; CASP grandfathering ended Jul 1, 2026; EC review consultation closes Sep 30, 2026", "pegs": "EUR focus; other currencies capped", "algorithmic": "Banned in practice", "rules": "EMTs (single fiat) + ARTs (basket); 30/60% bank deposit quota; non-euro daily caps (euro-pegged EMTs are not subject to the cap)"},
   {"jurisdiction": "United Kingdom", "framework": "FSMA / FCA", "status": "FCA authorisation opens Sep 30, 2026; regime commences Oct 25, 2027; BoE systemic-issuer consultation closes Sep 22, 2026", "pegs": "GBP focus", "algorithmic": "Banned in practice", "rules": "100% HQLA; 1% capital (diluted from 2%); no yield; BoE oversight for systemic"},
   {"jurisdiction": "Japan", "framework": "Payment Services Act", "status": "Live (2023, updated Jun 2025); foreign coins via licensed distributors from Jun 1 2026", "pegs": "JPY; USD via distributor", "algorithmic": "Banned", "rules": "Issuers limited to banks/trust/transfer providers; up to 50% gov bonds"},
-  {"jurisdiction": "Singapore", "framework": "MAS Stablecoin Framework", "status": "Framework announced 2023; P015-2026 consultation closed Oct 16. Outcome or enacted implementation not established in Nov 5 retrieval.", "pegs": "SGD + G10", "algorithmic": "Banned in practice", "rules": "100% segregated reserves; monthly independent checks; MPI license"},
+  {"jurisdiction": "Singapore", "framework": "MAS Stablecoin Framework", "status": "Framework announced 2023; P015-2026 consultation closed Oct 16, 2026. Re-read 2026-11-29: the MAS page still shows the closing date and no response, and the Parliament register carries no Payment Services amending Bill.", "pegs": "SGD + G10", "algorithmic": "Banned in practice", "rules": "100% segregated reserves; monthly independent checks; MPI license"},
   {"jurisdiction": "Hong Kong", "framework": "Stablecoins Ordinance", "status": "Ordinance effective Aug 1, 2025. Register retrieved Nov 5, 2026 lists Anchorpoint Financial Limited and HSBC, both effective Apr 10, 2026; register last revision Apr 23.", "pegs": "HKD + foreign", "algorithmic": "Explicitly banned", "rules": "HK$25M capital min; 100% reserve at market value"},
   {"jurisdiction": "UAE", "framework": "CBUAE Payment Token Reg", "status": "Live (Aug 2024)", "pegs": "AED focus; fiat", "algorithmic": "Banned in practice", "rules": "100% fiat backing; first licensed AED token late 2024"},
   {"jurisdiction": "India", "framework": "Pending / ambiguous", "status": "Debated 2025-2026", "pegs": "n/a", "algorithmic": "n/a", "rules": "No explicit law; 30% tax; RBI favors CBDC; FEMA classification uncertain"}
@@ -486,9 +492,9 @@ export const recoveryMatrix = [
 export const realityCheck = [
   { label: 'US money-market funds', value: 7900, unit: '$B', note: 'ICI, Aug 2026' },
   { label: 'US gold ETFs', value: 530, unit: '$B', note: 'World Gold Council, Jul 2026' },
-  { label: 'Fiat-pegged stablecoins', value: 303, unit: '$B', note: 'Sep 2026 snapshot; contracted -0.9% over the prior 90 days. Historical observation, not re-dated' },
+  { label: 'Fiat-pegged stablecoins', value: 260.4, unit: '$B', note: '2026-11-29 measurement: fiat-backed USD-pegged rows in DefiLlama. The Sep 2026 total was 303 across a wider universe' },
   { label: 'RWA ex-stablecoins', value: 33.5, unit: '$B', note: 'Reported distributed value, early July 2026 (rwa.xyz). The separate represented or pipeline figure near $345B counts committed but not yet tradable assets and is not this measure' },
-  { label: 'Tokenized gold', value: 6, unit: '$B', note: '~$5-8B, ~70% of tokenized commodities' },
+  { label: 'Tokenized gold', value: 4.6, unit: '$B', note: '2026-11-29 measurement: PAXG $1.61B plus XAUT $3.02B. The $5-8B band was an estimate' },
 ];
 
 // --- deduplicated source list (merged from all 3 research files) ---------
@@ -584,8 +590,8 @@ export const growthHonest = {
   "points": [
     {
       "label": "Current source-defined market-cap snapshot",
-      "value": "$292.503B",
-      "source": "DefiLlama stablecoins page, 2026-11-05; broad source universe includes non-USD and fund tokens. No matched-universe current YTD growth or peak gap was established."
+      "value": "$282.7B",
+      "source": "DefiLlama stablecoins table, 2026-11-29 10:17 UTC; USD-pegged rows, which include fund tokens and any USD-pegged asset listed, not the five dashboard coins. CoinGecko's same-day category total reconciles to $282.2B once Sky's system-total row and non-USD pegs are removed. No matched-universe current YTD growth or peak gap was established."
     },
     {
       "label": "Classified payments versus adjusted transfers, Jan-Sep 2026",
@@ -833,6 +839,13 @@ export const sources = [
 // quietly under the superseded claim. Each entry names the corrected state and
 // what the earlier text asserted, so neither is left standing alone.
 export const latestResearchCorrections = [
+  {"title": "The 2026-11-28 USD1 sentence named the wrong sources", "body": "An earlier draft said CoinDesk and Bloomberg quoted indices about a cent above the 0.9400 Binance print. Both instead quoted 94 cents, CoinDesk through TradingView and Bloomberg through CoinGecko, so the index agreed with the venue; the higher reading around 95 cents was CoinMarketCap. The corrected sentence: Binance printed about 6 percent under the index that CoinDesk and Bloomberg quoted, and CoinMarketCap was higher still.", "asOf": "event 2026-11-28; corrected 2026-11-29"},
+  {"title": "USD1 and PYUSD are 12 percent apart, not level", "body": "A draft described the 8th and 9th ranked tokens as level on a $26M gap. Measured from the captured rows: USD1 $2.5624B against PYUSD $2.2861B, a gap of $276.28M, which is 12.09 percent of PYUSD. The $26M figure is 1 percent of USD1, a tolerance, not a gap. The ranking holds and nothing sits between them; the closest pair in the table is USDG against USD1 at $6.35M.", "asOf": "2026-11-29"},
+  {"title": "Ranges in the token table are definition gaps, not trends", "body": "DAI shows $3.66B to $4.33B because Sky's dashboard, DefiLlama and CoinGecko each measure it differently; USDS shows $2.60B to $3.12B for the same reason, and CoinGecko's $6.26B row is the USDS plus DAI system total rather than token supply. EURC is EUR 460.2M to 502.2M. JPYC's only usable figure is CoinGecko's 2.468B tokens, about $18.6M; the DefiLlama row is 0.6 percent of on-chain circulating and is not usable. PAXG's 442,865.66 oz is an on-chain read at block 26,520,280 against 435,306 oz attested at 2026-09-30 across four chains, not Ethereum alone.", "asOf": "2026-11-29"},
+  {"title": "The aggregator agreement covers seven tokens, not the market", "body": "DefiLlama and CoinGecko agree within 0.11 percent on USDT, USDC, USDe, PYUSD, USD1, RLUSD and USDG. The universe totals differ: $282.68B over 358 USD rows against $286.64B over 314 coins, which reconciles to $282.24B once Sky's system-total row and non-USD pegs are removed, a 0.16 percent gap. Coverage is named here rather than implied.", "asOf": "2026-11-29"},
+  {"title": "Issuer circulation and market supply differ by date and definition", "body": "Tether reported $183.47B of token liabilities at 2026-09-30, a whole-company figure for all fiat-denominated Tether tokens, against $173.5B of USDT market supply on 2026-11-29. Circle reported $70.45B in circulation at 2026-10-30, which excludes non-approved chains and permanently frozen balances, against $69.5B. Neither is a contradiction; both are date and definition gaps and are labelled as such.", "asOf": "issuer dates 2026-09-30 and 2026-10-30; market 2026-11-29"},
+  {"title": "The DOJ forfeiture item has no primary record here", "body": "A row describing the US forfeiture action over seized Binance hack funds rested on a CoinDesk article whose fetch failed on every retry, with the text read once and then lost, and on an Unchained report that relays The Block and says it has not seen the complaint. No docket or DOJ release was captured. It is single-source and second-hand and should not be presented as confirmed.", "asOf": "2026-11-29"},
+  {"title": "Sky's USDS event was a supply event, and its net figure is two measures", "body": "Gross swaps exceeded $2B on 2026-11-19 while USDS supply fell 39 percent to $3.21B and the peg read 0.9998 on 2026-11-20, so this is a redemption event rather than a depeg. The net outflow of $1.5-1.7B is a quoted floor (more than $1.5B withdrawn from the PSM) plus a balance-derived $1.69B, not one quoted range, and stUSDS is a separate lending pool.", "asOf": "2026-11-19 to 2026-11-21"},
   {"title": "OUSD reserve panel moved and still does not reconcile", "body": "The November 18 issuer page reports 976,090,433 OUSD and $978,090,551 headline reserves. Displayed cash plus Treasuries sum to $976,100,436, $1,990,115 below that headline. This supersedes the November 5 panel as the current snapshot; that earlier gap remains a historical observation. No insolvency or reconciled mix is inferred.", "asOf": "retrieved 2026-11-18"},
   {"title": "Securitize platform assets are still not BUIDL AUM", "body": "Securitize's November 9 release reports $4.8 billion of tokenized assets on platform as of September 30, 2026. This supersedes the June 30 platform figure of $4.3 billion as a platform observation only. BUIDL fund AUM remains unresolved.", "asOf": "2026-09-30 observation; released 2026-11-09"},
   {"title": "OCC effective date rechecked and unchanged", "body": "OCC Bulletin 2026-50, re-read November 18, still states January 18, 2027. The rule is not operative on the review date. BSA, AML and sanctions rules remain separate.", "asOf": "source 2026-10-21; rechecked 2026-11-18"},
@@ -856,5 +869,7 @@ export const latestResearchOpen = [
   {"label": "BUIDL AUM", "need": "A dated fund-specific issuer or administrator disclosure with chain aggregation and a stated valuation basis."},
   {"label": "Open USD adoption", "need": "A partner-level series of balances and qualifying payment volume, not a supply snapshot or an integration count."},
   {"label": "A second market-cap measurement", "need": "An independent same-date, same-universe figure. Forming a range from different dates or different stablecoin definitions would not be a range."},
-  {"label": "OUSD reserve reconciliation", "need": "An issuer explanation or reconciled report for the November 18 headline/component gap of $1,990,115 and the $1 excess discrepancy. The November 5 gap is a prior observation, not this balance."}
+  {"label": "OUSD reserve reconciliation", "need": "An issuer explanation or reconciled report for the November 18 headline/component gap of $1,990,115 and the $1 excess discrepancy. The November 5 gap is a prior observation, not this balance."},
+  {"label": "USDS and DAI supply", "need": "A token-level figure both aggregators agree on. CoinGecko lists Sky's system total in the USDS row, DefiLlama lists USDS and DAI separately, and Sky's own dashboard disagrees with both, so every comparison is a range until one party states which asset it is measuring."},
+  {"label": "Claims without captures", "need": "A claim ledger linking each published figure to the stored capture that carries it. Until it exists, the number of figures that can be traced is unmeasured rather than zero."}
 ];

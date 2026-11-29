@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Refresh the research hub to the 29 November 2026 review. Total USD-pegged supply is $282.7B measured at 10:17 UTC, with CoinGecko's same-day category total reconciled to $282.2B once Sky's system-total row and non-USD pegs are removed.
+- Replace the token table figures with measured values and their own as-of dates: USDT $173.5B, USDC $69.5B, DAI and USDS as ranges, USDe $4.91B, USD1 $2.56B and 8th, PYUSD added at $2.29B and 9th, PAXG $1.61B, XAUT $3.02B, EURC EUR 460 to 502M, JPYC $18.6M, BENJI $833.55M, OUSG $315.87M.
+- Correct two published claims: the 28 November USD1 comparison now says CoinDesk and Bloomberg both quoted 94 cents, so the index agreed with the venue print, and USD1 is no longer described as level with PYUSD.
+- Record two November events as what they were: a venue print for USD1 and a supply event for Sky's USDS.
+- Note in the GENIUS status that no stablecoin rule was published between 18 and 29 November and that two rulemakings are pending at OIRA.
+- Keep the layout unchanged: the token table's as-of cells stay shorter than the longest cell that already existed.
+
 ## [3.16.5] - 2026-11-20
 
 ### Changed
