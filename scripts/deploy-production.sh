@@ -54,6 +54,14 @@ chmod -R a+rX dist backend/node_modules
 systemctl restart stablesense-backend.service
 for attempt in $(seq 1 30); do
   if curl --fail --silent http://127.0.0.1:8787/api/healthz > "$backup_dir/health-after.json"; then
+    # The parked node_modules is the previous build's dependency tree. It is
+    # copied only to keep the running tree intact during the swap and is
+    # reproducible with `npm ci`, so it does not belong in a retained release
+    # backup: it is 28 MB of the ~115 MB each backup used to cost.
+    rm -rf "$backup_dir/backend-node_modules"
+    # Keep the three newest release backups. Before this, every deploy added
+    # one and nothing removed any.
+    ls -1dt /var/backups/stablesense/releases/*/ 2>/dev/null | tail -n +4 | xargs -r rm -rf
     echo "StableSense deployed at $release_sha; backup: $backup_dir"
     exit 0
   fi
