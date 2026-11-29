@@ -38,6 +38,14 @@ Where measures disagree, explain their dates, definitions and denominators. Repo
 a range only when the measures are meaningfully comparable. Do not average incompatible
 figures or treat model consensus as source corroboration. Flag unknowns explicitly.
 
+Two aggregators are not two measurements until their universes are matched. A raw
+total from one table and a raw total from another will differ whenever one counts a
+system total as a single asset, includes non-USD pegs or adds fund shares, and the gap
+is then a definition, not a finding. Reconcile line by line, state what was removed,
+and publish both the raw and the reconciled figure so a reader can repeat the
+arithmetic. Agreement on a handful of large tokens says nothing about the rest of the
+table: report coverage, never imply a universe.
+
 ## Retrieval
 
 Reuse stored captures where they answer the dated question. Record the retrieval

@@ -136,7 +136,7 @@ export const marketCapMeasure = {
   "changeYoy": "Not recomputed on a matched source universe",
   "dollarShare": "Not established for this snapshot",
   "distanceFromPeak": "Not recomputed on a matched source universe",
-  "crossSourceRange": "Measured this run. CoinGecko's stablecoin category, same day, is $286.64B over 314 coins. Removing Sky's system-total row (which CoinGecko counts once while DefiLlama counts USDS and DAI separately) and non-USD pegs leaves $282.24B, which is 0.16 percent below the DefiLlama sum. The two aggregators agree; the raw totals do not, because they count different universes.",
+  "crossSourceRange": "Measured for this review. CoinGecko's stablecoin category, same day, is $286.64B over 314 coins. Removing Sky's system-total row (which CoinGecko counts once while DefiLlama counts USDS and DAI separately) and non-USD pegs leaves $282.24B, which is 0.16 percent below the DefiLlama sum. The two aggregators agree; the raw totals do not, because they count different universes.",
   "source": "DefiLlama stablecoins page, direct page observation",
   "url": "https://defillama.com/stablecoins"
 };
