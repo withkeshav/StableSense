@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Changed
+- Switch the production fetch job to the Helix v2 bulk path (`HELIX_V2=1`). One call replaces five trends reads plus five chain reads, and the v2 payload carries a per-chain check clock, so a chain whose supply is unchanged stays fresh instead of ageing out of the completeness test. Effect measured on the live service: coverage went from 4 of 5 coins to 5 of 5, USDC supply returned at $61.55B, and `/api/healthz` reports `ready: true`.
 - Refresh the research hub to the 29 November 2026 review. Total USD-pegged supply is $282.7B measured at 10:17 UTC, with CoinGecko's same-day category total reconciled to $282.2B once Sky's system-total row and non-USD pegs are removed.
 - Replace the token table figures with measured values and their own as-of dates: USDT $173.5B, USDC $69.5B, DAI and USDS as ranges, USDe $4.91B, USD1 $2.56B and 8th, PYUSD added at $2.29B and 9th, PAXG $1.61B, XAUT $3.02B, EURC EUR 460 to 502M, JPYC $18.6M, BENJI $833.55M, OUSG $315.87M.
 - Correct two published claims: the 28 November USD1 comparison now says CoinDesk and Bloomberg both quoted 94 cents, so the index agreed with the venue print, and USD1 is no longer described as level with PYUSD.
