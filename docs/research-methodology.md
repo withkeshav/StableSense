@@ -46,6 +46,18 @@ and publish both the raw and the reconciled figure so a reader can repeat the
 arithmetic. Agreement on a handful of large tokens says nothing about the rest of the
 table: report coverage, never imply a universe.
 
+## Publication gate
+
+Research ships complete or it does not ship. No section, figure or table carries an open
+item that the tooling in hand can close: close it before publication, or name it on the
+page with the exact thing that would close it and why it stayed open. Pending is a status
+for a working record, never for a published page.
+
+A review date covers only what that review re-measured. A section not re-checked keeps
+its own earlier date and says so in the page; it never inherits a newer review date by
+proximity. Where a section cannot be completed, the honest options are to keep its older
+date or to take it down, not to publish it as current.
+
 ## Retrieval
 
 Reuse stored captures where they answer the dated question. Record the retrieval
