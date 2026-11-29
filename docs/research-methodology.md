@@ -299,3 +299,31 @@ Benchmark status requires actual runs, checked answer keys, measured results,
 repeatability and a stated limit on what the fixture set tests. Define acceptance
 criteria before seeing results and record who approved them. No arbitrary
 confidence threshold or model agreement can substitute for these measurements.
+
+## Closing a blocked item
+
+A blocked item is a missing instrument, not a finding. Before an item is named as
+open, the instrument is changed and tried again. Four rules follow from doing that.
+
+**Change the request, not the conclusion.** A page that answers 400 to a bare GET may
+answer 200 to the same request with a browser user agent, a session cookie from its own
+redirect, or a POST to the fragment endpoint the page itself calls. A public RPC that
+refuses anonymous calls on one host often answers on another. Record which header or
+host made it work, because the next reader will hit the same wall.
+
+**Measure behaviour when the label is missing.** Where no publisher states a status,
+the status is measurable: a chain that returns its id and advances its head is live, an
+endpoint that answers with the expected schema is deployed, a register that lists an
+entry is open. A missing label is never evidence of a missing system, and a present
+label is never evidence of a working one.
+
+**When the publisher's own arithmetic does not close, publish the range and show the
+work.** If a corrected document states components that sum to one figure and a
+conclusion that states another, both numbers are the finding. Give the arithmetic, name
+the publisher as the owner of the discrepancy, and state what would resolve it. Do not
+silently pick the one that suits the paragraph.
+
+**Prefer the issuer's own words to anyone's summary of them.** An archived post, filing
+or press release from the party in question outranks reporting about that party, even
+when the reporting is accurate. Where the issuer's words do not cover the specific
+number, say which part rests on the counterparty's account instead of merging the two.

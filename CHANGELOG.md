@@ -14,6 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Note in the GENIUS status that no stablecoin rule was published between 18 and 29 November and that two rulemakings are pending at OIRA.
 - Keep the layout unchanged: the token table's as-of cells stay shorter than the longest cell that already existed.
 
+### Fixed
+- Close the sections the 29 November review had not re-measured, so the review date covers what it claims to. The Treasury ranking moves to the September 2026 TIC release of 2026-11-18, with every sovereign row on that one basis; ten rows dated January 2023 were wrong in rank as well as date.
+- Publish BUIDL at $1.31B measured on all nine chains at the $1.0000 target NAV, replacing the unresolved void and the three dated secondary reports that sit 83 to 122 percent above it.
+- Correct two depeg lows: UST printed 12 cents on 13 May 2022 with the sub-cent level in June, not one cent on 13 May; and the USDe print is stamped 21:54 UTC on 2025-10-10, with the issuer's own post nineteen minutes later attributing it to liquidations rather than to hedges rebalancing.
+- Correct the FDIC rule's stage: OIRA records 3064-AG19 as a final rule received 2026-11-18, not a proposed rule received 2026-11-20.
+- Record Korea as a member bill, 2223314, introduced 2026-11-26 and referred to the National Policy Committee on 2026-11-27, with no committee decision and no plenary schedule, and note that no government bill was ever filed.
+- Publish the Kansas City Fed coefficient as a range, $0.30 to $0.42, because the publisher's own corrected components do not close against its stated net.
+- Update the agentic rail table: ACP is beta without in-chat checkout, MPP is live on Tempo chain 4217 with a Stripe preview gate, and the x402 counters read 8M transactions and $2.07M under the site's Past 30 Days control.
+- Refresh OUSG to $315.87M and USDY to $2.41B underlying with $1.97B outstanding.
+
 ## [3.16.5] - 2026-11-20
 
 ### Changed
